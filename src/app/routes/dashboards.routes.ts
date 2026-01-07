@@ -14,14 +14,6 @@ export const dashboardsRoutes: Routes = [
                 canActivate: [AuthGuard]
             },
             {
-                path: 'mecanico',
-                data: { title: 'Dashboard de Mecanico' },
-                loadComponent: () =>
-                    import('../components/dashboards/mechanic-dashboard/mechanic-dashboard.page')
-                        .then(m => m.MechanicDashboardPage),
-                canActivate: [AuthGuard]
-            },
-            {
                 path: 'cliente',
                 data: { title: 'Dashboard de Cliente' },
                 loadComponent: () =>

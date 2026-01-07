@@ -48,6 +48,9 @@
         <ion-segment-button value="taller">
           <ion-label>Taller & Citas</ion-label>
         </ion-segment-button>
+        <ion-segment-button value="usuarios">
+          <ion-label>Usuarios</ion-label>
+        </ion-segment-button>
       </ion-segment>
     </div>
 
@@ -226,6 +229,67 @@
 
         </div>
       </div>
+    </div>
+
+    <div *ngIf="segmento === 'usuarios'" class="animate-fade-in">
+
+      <div class="section-header">
+        <h2>Gestión de Usuarios</h2>
+        <ion-button (click)="gestionarUsuario(null)" color="primary" shape="round">
+          <ion-icon slot="start" name="person-add"></ion-icon>
+          Nuevo Usuario
+        </ion-button>
+      </div>
+
+      <div class="filters-bar">
+        <ion-segment [(ngModel)]="filtroRol" (ionChange)="filtrarUsuarios()" mode="ios">
+          <ion-segment-button value="todos">Todos</ion-segment-button>
+          <ion-segment-button value="cliente">Clientes</ion-segment-button>
+          <ion-segment-button value="mecanico">Mecánicos</ion-segment-button>
+          <ion-segment-button value="admin">Admins</ion-segment-button>
+        </ion-segment>
+      </div>
+
+      <div class="users-grid">
+        <ion-card *ngFor="let u of usuariosFiltrados" class="user-card" [class.inactive-user]="!u.isActive">
+          <ion-card-content>
+            <div class="user-header">
+
+              <div class="avatar-circle">
+                {{ u.nombre.charAt(0).toUpperCase() }}
+              </div>
+
+              <div class="user-info">
+                <h3>{{ u.nombre }}</h3>
+                <p>{{ u.email }}</p>
+              </div>
+
+              <div style="display: flex; flex-direction: column; align-items: flex-end; gap: 5px;">
+                <span class="role-badge" [ngClass]="u.role">
+                  {{ u.role | uppercase }}
+                </span>
+
+                <span *ngIf="!u.isActive" class="status-badge inactive">
+                  INACTIVO
+                </span>
+              </div>
+
+            </div>
+
+            <div class="user-actions">
+              <ion-button fill="clear" size="small" (click)="gestionarUsuario(u)">
+                <ion-icon slot="icon-only" name="create-outline"></ion-icon>
+              </ion-button>
+
+              <ion-button fill="clear" size="small" [color]="u.isActive ? 'medium' : 'success'"
+                (click)="cambiarEstadoUsuario(u)" [title]="u.isActive ? 'Desactivar usuario' : 'Reactivar usuario'">
+                <ion-icon slot="icon-only" [name]="u.isActive ? 'ban-outline' : 'checkmark-circle-outline'"></ion-icon>
+              </ion-button>
+            </div>
+          </ion-card-content>
+        </ion-card>
+      </div>
+
     </div>
 
   </div>

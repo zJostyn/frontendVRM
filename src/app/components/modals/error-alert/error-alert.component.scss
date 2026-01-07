@@ -1,0 +1,68 @@
+.modal-wrapper {
+  background: #ffffff;
+  border-radius: 24px;
+  padding: 30px 24px; // Un poco más de padding lateral
+  text-align: center;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.3); // Sombra más fuerte para resaltar
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+
+  // Animación Shake (Sacudida)
+  animation: shake 0.4s ease-in-out;
+
+  .icon-wrapper {
+    width: 70px;
+    height: 70px;
+    background: #fee2e2; // Rojo muy suave
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    
+    ion-icon {
+      font-size: 35px;
+      color: #ef4444; // Rojo intenso
+    }
+  }
+
+  .modal-title {
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: #1e293b; // Gris muy oscuro (casi negro)
+    margin: 0 0 12px;
+  }
+
+  .modal-message {
+    font-size: 0.95rem;
+    color: #64748b; // Gris medio
+    line-height: 1.6; // Mejor lectura
+    margin-bottom: 25px;
+    
+    // Esto asegura que las negritas <b> se vean bien
+    b, strong {
+      color: #334155;
+      font-weight: 700;
+    }
+  }
+
+  .modal-actions {
+    .action-btn {
+      height: 48px;
+      font-weight: 700;
+      --border-radius: 12px;
+      font-size: 1rem;
+      --box-shadow: 0 4px 12px rgba(239, 68, 68, 0.25);
+      margin: 0;
+    }
+  }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-6px); }
+  40% { transform: translateX(6px); }
+  60% { transform: translateX(-3px); }
+  80% { transform: translateX(3px); }
+}

@@ -239,4 +239,87 @@ ion-content {
   }
 }
 
+/* Estilos Sección Usuarios */
+.filters-bar {
+  margin-bottom: 20px;
+  background: white;
+  padding: 5px;
+  border-radius: 12px;
+}
+
+.users-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 15px;
+}
+
+.user-card {
+  border-radius: 16px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+  margin: 0;
+
+  .user-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 15px;
+
+    .avatar-circle {
+      width: 45px;
+      height: 45px;
+      background: #e2e8f0;
+      color: #475569;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1.2rem;
+    }
+
+    .user-info {
+      flex-grow: 1;
+      h3 { margin: 0; font-size: 1rem; font-weight: 700; color: #1e293b; }
+      p { margin: 2px 0 0; font-size: 0.85rem; color: #64748b; }
+    }
+  }
+
+  .role-badge {
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 0.7rem;
+    font-weight: 800;
+    
+    &.admin { background: #fee2e2; color: #dc2626; }
+    &.mecanico { background: #ffedd5; color: #ea580c; }
+    &.cliente { background: #dcfce7; color: #16a34a; }
+  }
+
+  .user-actions {
+    border-top: 1px solid #f1f5f9;
+    padding-top: 10px;
+    display: flex;
+    justify-content: flex-end;
+  }
+}
+
+.user-card.inactive-user {
+  opacity: 0.6;
+  background: #f1f5f9;
+
+  .avatar-circle {
+    background: #cbd5e1;
+    color: #fff;
+  }
+}
+
+.status-badge.inactive {
+  background: #64748b;
+  color: white;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 0.6rem;
+  margin-left: auto;
+}
+
 .dot { color: $primary; }

@@ -1,11 +1,12 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
+import { environment } from 'src/environments/environment';
 
 @Injectable({
   providedIn: 'root'
 })
 export class OrdersService {
-  private URL = 'https://backendvrm.onrender.com/api/orders';
+  private URL = environment.server + 'orders';
 
   constructor(private http: HttpClient) { }
 

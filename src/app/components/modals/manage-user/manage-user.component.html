@@ -1,0 +1,46 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>{{ user ? 'Editar Usuario' : 'Nuevo Usuario' }}</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="cerrar()">
+        <ion-icon name="close"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <form (ngSubmit)="guardar()" #f="ngForm">
+    
+    <ion-item class="input-item">
+      <ion-label position="stacked">Nombre Completo</ion-label>
+      <ion-input [(ngModel)]="datos.nombre" name="nombre" type="text" required></ion-input>
+    </ion-item>
+
+    <ion-item class="input-item">
+      <ion-label position="stacked">Correo Electrónico</ion-label>
+      <ion-input [(ngModel)]="datos.email" name="email" type="email" required></ion-input>
+    </ion-item>
+
+    <ion-item class="input-item">
+      <ion-label position="stacked">Contraseña {{ user ? '(Opcional)' : '' }}</ion-label>
+      <ion-input [(ngModel)]="datos.password" name="password" type="password" 
+                 [required]="!user" placeholder="******"></ion-input>
+    </ion-item>
+
+    <ion-item class="input-item">
+      <ion-label position="stacked">Rol de Usuario</ion-label>
+      <ion-select [(ngModel)]="datos.role" name="role" required interface="popover">
+        <ion-select-option value="cliente">Cliente</ion-select-option>
+        <ion-select-option value="mecanico">Mecánico</ion-select-option>
+        <ion-select-option value="admin">Administrador</ion-select-option>
+      </ion-select>
+    </ion-item>
+
+    <div class="ion-margin-top">
+      <ion-button type="submit" expand="block" [disabled]="f.invalid">
+        {{ user ? 'Actualizar' : 'Crear Usuario' }}
+      </ion-button>
+    </div>
+  </form>
+</ion-content>

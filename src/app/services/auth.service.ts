@@ -8,7 +8,8 @@ import { BehaviorSubject } from 'rxjs';
   providedIn: 'root'
 })
 export class AuthService {
-  private URL = 'https://backendvrm.onrender.com/api/auth';
+  private URL = environment.server + 'auth';
+  private URLMecanicos = environment.server + 'users/mechanics';
 
   private _usuario = new BehaviorSubject<any>(null);
   public usuario$ = this._usuario.asObservable();
@@ -53,7 +54,7 @@ export class AuthService {
   }
 
   getMechanics() {
-    return this.http.get('https://backendvrm.onrender.com/api/users/mechanics');
+    return this.http.get(this.URLMecanicos);
   }
 
 }

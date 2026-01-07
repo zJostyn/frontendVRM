@@ -10,6 +10,8 @@ import { OrderDetailComponent } from '../../modals/order-detail/order-detail.com
 import { AppointmentsService } from 'src/app/services/appointments.service';
 import { AuthService } from 'src/app/services/auth.service';
 import { ConfirmAlertComponent } from '../../modals/confirm-alert/confirm-alert.component';
+import { UsersService } from 'src/app/services/users.service';
+import { ManageUserComponent } from '../../modals/manage-user/manage-user.component';
 
 @Component({
   selector: 'app-admin-dashboard',
@@ -25,8 +27,11 @@ export class AdminDashboardPage implements OnInit {
   ordenes: any[] = [];
   citas: any[] = [];
   mecanicos: any[] = [];
+  allUsuarios: any[] = [];
+  usuariosFiltrados: any[] = [];
+  filtroRol: string = 'todos';
 
-  constructor(private repuestosService: RepuestosService, private modalCtrl: ModalController, private ordersService: OrdersService, private apptService: AppointmentsService, private authService: AuthService, private toastCtrl: ToastController, private router: Router) { }
+  constructor(private repuestosService: RepuestosService, private modalCtrl: ModalController, private ordersService: OrdersService, private apptService: AppointmentsService, private authService: AuthService, private toastCtrl: ToastController, private router: Router, private usersService: UsersService) { }
 
   ngOnInit() {
     this.cargarRepuestos();
@@ -34,6 +39,7 @@ export class AdminDashboardPage implements OnInit {
     this.cargarOrdenes();
     this.cargarCitas();
     this.cargarMecanicos();
+    this.cargarUsuarios();
   }
 
   cargarRepuestos() {
@@ -130,7 +136,7 @@ export class AdminDashboardPage implements OnInit {
     });
   }
 
-async cambiarEstadoOrden(orden: any) {
+  async cambiarEstadoOrden(orden: any) {
     const modal = await this.modalCtrl.create({
       component: ConfirmAlertComponent,
       // Opciones para que el modal se vea pequeño y centrado
@@ -170,6 +176,70 @@ async cambiarEstadoOrden(orden: any) {
       },
       error: (e) => console.error(e)
     });
+  }
+
+  cargarUsuarios() {
+    this.usersService.getAll().subscribe({
+      next: (res: any) => {
+        this.allUsuarios = res.data;
+        this.filtrarUsuarios(); // Aplicar filtro inicial
+      },
+      error: (e) => console.error(e)
+    });
+  }
+
+  filtrarUsuarios() {
+    if (this.filtroRol === 'todos') {
+      this.usuariosFiltrados = this.allUsuarios;
+    } else {
+      this.usuariosFiltrados = this.allUsuarios.filter(u => u.role === this.filtroRol);
+    }
+  }
+
+  async gestionarUsuario(usuario: any) {
+    const modal = await this.modalCtrl.create({
+      component: ManageUserComponent,
+      componentProps: { user: usuario }
+    });
+
+    await modal.present();
+
+    const { data } = await modal.onWillDismiss();
+    if (data && data.reload) {
+      this.cargarUsuarios();
+    }
+  }
+
+async cambiarEstadoUsuario(usuario: any) {
+    const accion = usuario.isActive ? 'Desactivar' : 'Activar';
+    const mensaje = usuario.isActive 
+      ? `¿Deseas bloquear el acceso a <b>${usuario.nombre}</b>?` 
+      : `¿Deseas reactivar el acceso a <b>${usuario.nombre}</b>?`;
+
+    const modal = await this.modalCtrl.create({
+      component: ConfirmAlertComponent,
+      cssClass: 'my-custom-modal-css',
+      componentProps: {
+        titulo: `${accion} Usuario`,
+        mensaje: mensaje,
+        textoConfirmar: `Sí, ${accion}`
+      }
+    });
+
+    await modal.present();
+    const { data } = await modal.onWillDismiss();
+
+    if (data) {
+      this.usersService.toggleStatus(usuario._id).subscribe({
+        next: () => {
+          this.cargarUsuarios(); // Recargamos la lista
+        },
+        error: (e) => {
+            console.error(e);
+            // Aquí podrías mostrar un toast de error (ej: si intentas desactivarte a ti mismo)
+        }
+      });
+    }
   }
 
 }

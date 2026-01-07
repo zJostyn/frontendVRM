@@ -1,0 +1,17 @@
+<div class="modal-wrapper">
+  
+  <div class="icon-wrapper">
+    <ion-icon name="lock-closed" color="danger"></ion-icon>
+  </div>
+
+  <h2 class="modal-title">{{ titulo || 'Acceso Denegado' }}</h2>
+  
+  <p class="modal-message" [innerHTML]="mensaje"></p>
+
+  <div class="modal-actions">
+    <ion-button (click)="cerrar()" color="danger" expand="block" class="action-btn">
+      Entendido
+    </ion-button>
+  </div>
+
+</div>
