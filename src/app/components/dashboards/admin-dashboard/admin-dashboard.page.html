@@ -1,0 +1,232 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <div class="header-content">
+      <div class="brand">
+        <ion-title>Taller Automotriz <span
+            style="color:var(--ion-color-primary); font-weight:800;">VRM</span></ion-title>
+      </div>
+      <ion-button class="logout-btn" (click)="logout()" fill="clear" color="medium">
+        <ion-icon name="log-out-outline" slot="icon-only"></ion-icon>
+      </ion-button>
+    </div>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <div class="main-container">
+
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="icon-box blue">
+          <ion-icon name="cube-outline"></ion-icon>
+        </div>
+        <div class="stat-info">
+          <h3>Total Productos</h3>
+          <h2>{{ repuestos.length }}</h2>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="icon-box green">
+          <ion-icon name="cash-outline"></ion-icon>
+        </div>
+        <div class="stat-info">
+          <h3>Ventas Hoy</h3>
+          <h2>${{ ventasHoy | number:'1.0-0' }}</h2>
+        </div>
+      </div>
+    </div>
+
+    <div class="admin-tabs" style="margin-bottom: 20px;">
+      <ion-segment [(ngModel)]="segmento" mode="ios">
+        <ion-segment-button value="inventario">
+          <ion-label>Inventario</ion-label>
+        </ion-segment-button>
+        <ion-segment-button value="ventas">
+          <ion-label>Historial Ventas</ion-label>
+        </ion-segment-button>
+        <ion-segment-button value="taller">
+          <ion-label>Taller & Citas</ion-label>
+        </ion-segment-button>
+      </ion-segment>
+    </div>
+
+    <div *ngIf="segmento === 'inventario'">
+
+      <div class="section-header">
+        <h2>Inventario</h2>
+        <ion-button class="add-btn" (click)="abrirModal(null)">
+          <ion-icon name="add-circle" slot="start"></ion-icon>
+          Nuevo
+        </ion-button>
+      </div>
+
+      <div class="inventory-list">
+
+        <div class="list-header">
+          <span class="col-img">Imagen</span>
+          <span class="col-name">Producto</span>
+          <span class="col-cat">Categoría</span>
+          <span class="col-price">Precio</span>
+          <span class="col-stock">Stock</span>
+          <span class="col-actions">Acciones</span>
+        </div>
+
+        <div class="inventory-item" *ngFor="let item of repuestos">
+          <div class="col-img">
+            <div class="img-thumb">
+              <img [src]="item.imagen || 'https://ionicframework.com/docs/img/demos/card-media.png'" alt="img">
+            </div>
+          </div>
+
+          <div class="col-name">
+            <h4>{{ item.nombre }}</h4>
+            <p>{{ item.descripcion | slice:0:30 }}...</p>
+          </div>
+
+          <div class="col-cat">
+            <span class="badge-cat">{{ item.categoria }}</span>
+          </div>
+
+          <div class="col-price">
+            <strong>${{ item.precio }}</strong>
+          </div>
+
+          <div class="col-stock">
+            <span class="stock-indicator" [class.low]="item.stock < 5" [class.out]="item.stock === 0">
+              {{ item.stock }}
+            </span>
+          </div>
+
+          <div class="col-actions">
+            <ion-button fill="clear" size="small" (click)="abrirModal(item)">
+              <ion-icon name="create-outline" color="primary"></ion-icon>
+            </ion-button>
+            <ion-button fill="clear" size="small" color="danger" (click)="eliminar(item._id)">
+              <ion-icon name="trash-outline"></ion-icon>
+            </ion-button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+
+    <div *ngIf="segmento === 'ventas'">
+
+      <div class="section-header">
+        <h2>Últimos Pedidos</h2>
+      </div>
+
+      <div class="inventory-list">
+
+        <div class="list-header">
+          <span>Fecha</span>
+          <span>Cliente</span>
+          <span>Total</span>
+          <span>Estado</span>
+          <span>Acciones</span>
+        </div>
+
+        <div class="inventory-item" *ngFor="let ord of ordenes">
+
+          <div style="font-size:0.85rem; color:#64748b;">
+            {{ ord.fechaCreacion | date:'dd/MM/yy HH:mm' }}
+          </div>
+
+          <div style="font-weight:600; color:#1e293b;">
+            {{ ord.cliente?.nombre || 'Desconocido' }}
+          </div>
+
+          <div style="font-weight:800; color:#2563eb;">
+            ${{ ord.total }}
+          </div>
+
+          <div>
+            <span class="badge-cat" style="background:#fef3c7; color:#d97706;"
+              *ngIf="ord.estado === 'pendiente'">PENDIENTE</span>
+            <span class="badge-cat" style="background:#dcfce7; color:#166534;" *ngIf="ord.estado !== 'pendiente'">{{
+              ord.estado | uppercase }}</span>
+          </div>
+
+          <div style="display: flex; gap: 5px; justify-content: flex-end;">
+
+            <ion-button fill="clear" size="small" (click)="verDetalleOrden(ord)">
+              <ion-icon name="eye-outline" color="dark"></ion-icon>
+            </ion-button>
+
+            <ion-button *ngIf="ord.estado === 'pendiente'" fill="clear" size="small" (click)="cambiarEstadoOrden(ord)"
+              title="Marcar como Completada">
+              <ion-icon name="checkmark-done-circle" color="success" style="font-size: 1.4rem;"></ion-icon>
+            </ion-button>
+
+            <ion-icon *ngIf="ord.estado === 'completada'" name="checkmark-circle" color="medium"
+              style="opacity: 0.5; margin-right: 10px;">
+            </ion-icon>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <div *ngIf="segmento === 'taller'">
+
+      <div class="section-header">
+        <h2>Gestión del Taller</h2>
+      </div>
+
+      <div class="inventory-list workshop-mode">
+
+        <div class="list-header">
+          <span>Fecha/Hora</span>
+          <span>Vehículo</span>
+          <span>Servicio</span>
+          <span>Estado</span>
+          <span>Asignar Mecánico</span>
+        </div>
+
+        <div class="inventory-item" *ngFor="let cita of citas">
+
+          <div style="font-size:0.85rem; color:#64748b;">
+            {{ cita.fechaCita | date:'short' }}
+          </div>
+
+          <div style="font-weight:600; color:#1e293b; line-height: 1.2;">
+            {{ cita.vehiculo.marca }} {{ cita.vehiculo.modelo }}
+            <div style="font-size:0.75rem; color:#94a3b8; font-weight:400; margin-top:2px;">
+              {{ cita.vehiculo.placa }}
+            </div>
+          </div>
+
+          <div style="color:#2563eb; font-weight:600; font-size: 0.9rem;">
+            {{ cita.tipoServicio }}
+          </div>
+
+          <div>
+            <span class="badge-cat"
+              [style.background]="cita.estado === 'pendiente' ? '#f1f5f9' : (cita.estado === 'terminada' ? '#dcfce7' : '#fef3c7')"
+              [style.color]="cita.estado === 'pendiente' ? '#64748b' : (cita.estado === 'terminada' ? '#166534' : '#d97706')"
+              style="font-size: 0.7rem; padding: 4px 8px;"> {{ cita.estado.replace('_', ' ') | uppercase }}
+            </span>
+          </div>
+
+          <div class="assign-col">
+            <ion-select interface="popover" placeholder="Asignar..." [value]="cita.mecanico"
+              (ionChange)="asignarMecanico(cita, $event)" [disabled]="cita.estado === 'terminada'">
+
+              <ion-select-option [value]="mec._id" *ngFor="let mec of mecanicos">
+                {{ mec.nombre }}
+              </ion-select-option>
+
+            </ion-select>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+  </div>
+</ion-content>

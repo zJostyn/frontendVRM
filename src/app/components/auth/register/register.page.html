@@ -1,0 +1,57 @@
+<ion-content class="ion-padding">
+  <div class="auth-wrapper">
+    <div class="auth-card">
+      
+      <div class="auth-header">
+        <h1>Crear Cuenta</h1>
+        <p>Únete a Taller <span class="dot">VRM</span> hoy</p>
+      </div>
+
+      <form [formGroup]="registerForm" (ngSubmit)="onRegister()">
+        
+        <div class="input-group">
+          <ion-input
+            label="Nombre Completo"
+            label-placement="floating"
+            fill="outline"
+            type="text"
+            formControlName="nombre"
+            errorText="Nombre requerido">
+          </ion-input>
+        </div>
+
+        <div class="input-group">
+          <ion-input
+            label="Correo Electrónico"
+            label-placement="floating"
+            fill="outline"
+            type="email"
+            formControlName="email"
+            errorText="Email inválido">
+          </ion-input>
+        </div>
+
+        <div class="input-group">
+          <ion-input
+            label="Contraseña"
+            label-placement="floating"
+            fill="outline"
+            type="password"
+            formControlName="password"
+            errorText="Mínimo 6 caracteres">
+          </ion-input>
+        </div>
+
+        <ion-button expand="block" type="submit" [disabled]="!registerForm.valid" class="submit-btn">
+          Registrarse
+        </ion-button>
+
+      </form>
+
+      <div class="auth-footer">
+        <p>¿Ya tienes cuenta? <a routerLink="/login">Inicia Sesión</a></p>
+      </div>
+
+    </div>
+  </div>
+</ion-content>

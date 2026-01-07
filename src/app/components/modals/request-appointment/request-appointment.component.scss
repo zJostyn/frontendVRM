@@ -1,0 +1,195 @@
+// Variables
+$bg-color: #f8fafc;
+$text-dark: #1e293b;
+$primary: #2563eb;
+$border: #e2e8f0;
+
+ion-header ion-toolbar {
+  --background: #fff;
+  border-bottom: 1px solid $border;
+  ion-title {
+    font-weight: 800;
+    color: $text-dark;
+  }
+}
+
+ion-content {
+  --background: #{$bg-color};
+}
+
+.form-section {
+  background: #fff;
+  border-radius: 16px;
+  padding: 20px;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+  border: 1px solid $border;
+
+  .section-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+    
+    ion-icon {
+      font-size: 1.5rem;
+      color: $primary;
+      background: rgba(37, 99, 235, 0.1);
+      padding: 8px;
+      border-radius: 10px;
+    }
+
+    h3 {
+      margin: 0;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: $text-dark;
+    }
+  }
+}
+
+// Inputs Estilizados
+.custom-input {
+  --background: #f1f5f9;
+  --border-radius: 12px;
+  --padding-start: 15px;
+  margin-bottom: 15px;
+  --border-style: none;
+
+  ion-label {
+    color: #64748b !important;
+    font-weight: 600;
+    font-size: 0.8rem;
+    margin-bottom: 5px;
+  }
+
+  ion-input, ion-select {
+    --padding-top: 5px;
+    --padding-bottom: 5px;
+    font-weight: 600;
+    color: $text-dark;
+  }
+
+  &.area-input {
+    ion-textarea { margin-top: 5px; }
+  }
+}
+
+// Estilo Especial para el Date Picker
+.date-picker-wrapper {
+  background: #f1f5f9;
+  border-radius: 12px;
+  padding: 15px;
+  margin-bottom: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  ion-label {
+    color: #64748b;
+    font-weight: 600;
+    font-size: 0.8rem;
+  }
+
+  ion-datetime-button {
+    align-self: flex-start; // Alinear a la izquierda
+    
+    ::part(native) {
+      background: #fff;
+      border-radius: 8px;
+      color: $text-dark;
+      font-weight: 600;
+      padding: 10px 15px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    }
+  }
+}
+
+.action-area {
+  margin-top: 30px;
+  padding-bottom: 20px;
+
+  .save-btn {
+    --border-radius: 14px;
+    height: 55px;
+    font-weight: 700;
+    font-size: 1.1rem;
+    --box-shadow: 0 10px 20px -5px rgba(37, 99, 235, 0.4);
+  }
+}
+
+.date-picker-wrapper {
+  background: #f1f5f9;
+  border-radius: 12px;
+  padding: 15px;
+  margin-bottom: 15px;
+  
+  ion-label {
+    display: block;
+    margin-bottom: 10px;
+    color: #64748b;
+    font-weight: 600;
+    font-size: 0.8rem;
+  }
+
+.date-btn {
+    --border-color: #cbd5e1;
+    --border-radius: 10px;
+    --background: #fff;
+    --color: #1e293b;
+    --box-shadow: 0 2px 4px rgba(0,0,0,0.03);
+    text-transform: none; // Texto normal (no mayúsculas)
+    font-size: 0.95rem;
+    height: 50px;
+    
+    ion-icon { font-size: 1.2rem; color: #2563eb; }
+  }
+}
+
+::ng-deep ion-modal.datetime-modal {
+  --width: 90%;
+  --max-width: 380px; // Que no sea gigante en PC
+  --height: auto;
+  --border-radius: 20px;
+  --box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  
+  // Fondo del overlay (la parte oscura de atrás)
+  --backdrop-opacity: 0.4;
+
+  .datetime-container {
+    background: #fff;
+    padding: 10px;
+    border-radius: 20px;
+  }
+
+  ion-datetime {
+    border-radius: 16px;
+    
+    // Variables de colores para el calendario
+    --background: #ffffff;
+    --wheel-highlight-background: #f1f5f9;
+    --wheel-fade-background-rgb: 255, 255, 255;
+    
+    /* Color principal (Días seleccionados, botones) */
+    --ion-color-primary: #2563eb; 
+    
+    /* Texto */
+    color: #1e293b;
+
+    // Personalizar botones inferiores
+    ::part(buttons) {
+      border-top: 1px solid #e2e8f0;
+      padding-top: 10px;
+      margin-top: 10px;
+    }
+    
+    // Personalizar el grid de días
+    ::part(calendar-day) {
+      font-weight: 500;
+      &.calendar-day-active {
+        font-weight: 700;
+        box-shadow: 0 4px 6px rgba(37, 99, 235, 0.3); // Sombra azul al día seleccionado
+      }
+    }
+  }
+}

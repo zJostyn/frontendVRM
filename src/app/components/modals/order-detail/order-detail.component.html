@@ -1,0 +1,56 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-title>Detalle del Pedido</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="close()" color="medium">
+        <ion-icon name="close-circle" slot="icon-only"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  
+  <div class="receipt-header">
+    <div class="status-badge" [ngClass]="orden.estado">
+      {{ orden.estado | uppercase }}
+    </div>
+    <h2>Orden #{{ getShortId(orden._id) }}</h2>
+    <p class="date">{{ orden.fechaCreacion | date:'medium' }}</p>
+    
+    <div class="client-info" *ngIf="orden.cliente">
+      <ion-icon name="person-circle-outline"></ion-icon>
+      <span>{{ orden.cliente.nombre || 'Cliente' }}</span>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="items-list">
+    <div class="item-row" *ngFor="let item of orden.items">
+      
+      <div class="qty-box">
+        x{{ item.cantidad }}
+      </div>
+
+      <div class="item-info">
+        <h4>{{ item.nombre }}</h4>
+        <p>Precio unitario: ${{ item.precio }}</p>
+      </div>
+
+      <div class="item-total">
+        ${{ item.cantidad * item.precio }}
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="receipt-footer">
+    <div class="total-row">
+      <span>Total Pagado</span>
+      <span class="total-amount">${{ orden.total }}</span>
+    </div>
+  </div>
+
+</ion-content>

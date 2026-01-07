@@ -1,0 +1,72 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-title>Tu Carrito ({{ cart.length }})</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="close()" color="medium">
+        <ion-icon name="close-outline" slot="icon-only"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  
+  <div *ngIf="cart.length === 0" class="empty-state">
+    <div class="icon-bg">
+      <ion-icon name="cart-outline"></ion-icon>
+    </div>
+    <h3>Tu carrito está vacío</h3>
+    <p>¡Explora nuestro catálogo y encuentra lo que necesitas!</p>
+    <ion-button fill="outline" (click)="close()">Volver a la tienda</ion-button>
+  </div>
+
+  <div class="cart-list" *ngIf="cart.length > 0">
+    
+    <div class="cart-item" *ngFor="let item of cart">
+      
+      <div class="item-img">
+        <img [src]="item.product.imagen || 'https://ionicframework.com/docs/img/demos/card-media.png'" alt="Producto">
+      </div>
+
+      <div class="item-details">
+        <div class="item-header">
+          <h4>{{ item.product.nombre }}</h4>
+          <span class="category">{{ item.product.categoria }}</span>
+        </div>
+
+        <div class="item-actions">
+          <span class="price">${{ item.product.precio }}</span>
+
+          <div class="qty-control">
+            <button class="qty-btn" (click)="minus(item)">
+              <ion-icon name="remove"></ion-icon>
+            </button>
+            <span class="qty-val">{{ item.quantity }}</span>
+            <button class="qty-btn" (click)="plus(item)">
+              <ion-icon name="add"></ion-icon>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      </div>
+
+  </div>
+
+</ion-content>
+
+<ion-footer class="ion-no-border" *ngIf="cart.length > 0">
+  <div class="footer-content">
+    
+    <div class="total-section">
+      <span>Total a pagar</span>
+      <h2>${{ total }}</h2>
+    </div>
+
+    <button class="checkout-btn" (click)="checkout()">
+      Confirmar Compra
+      <ion-icon name="arrow-forward"></ion-icon>
+    </button>
+
+  </div>
+</ion-footer>

@@ -1,0 +1,76 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-title>{{ isEditMode ? 'Editar Producto' : 'Nuevo Producto' }}</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="cerrar()" color="medium">
+        <ion-icon name="close-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  
+  <form [formGroup]="form" (ngSubmit)="guardar()">
+    
+    <div class="form-section">
+      <h3>Información General</h3>
+      
+      <ion-item class="custom-input">
+        <ion-label position="stacked">Nombre del Repuesto</ion-label>
+        <ion-input formControlName="nombre" placeholder="Ej: Batería Bosch"></ion-input>
+      </ion-item>
+
+      <ion-item class="custom-input">
+        <ion-label position="stacked">Descripción</ion-label>
+        <ion-textarea formControlName="descripcion" rows="3" placeholder="Detalles técnicos..."></ion-textarea>
+      </ion-item>
+
+      <ion-item class="custom-input">
+        <ion-label position="stacked">Categoría</ion-label>
+        <ion-select formControlName="categoria" interface="popover" placeholder="Seleccionar">
+          <ion-select-option value="Motor">Motor</ion-select-option>
+          <ion-select-option value="Frenos">Frenos</ion-select-option>
+          <ion-select-option value="Electrico">Eléctrico</ion-select-option>
+          <ion-select-option value="Interiores">Interiores</ion-select-option>
+          <ion-select-option value="Aceites">Aceites</ion-select-option>
+        </ion-select>
+      </ion-item>
+    </div>
+
+    <div class="form-section">
+      <h3>Inventario y Multimedia</h3>
+      
+      <ion-row>
+        <ion-col size="6">
+          <ion-item class="custom-input">
+            <ion-label position="stacked">Precio ($)</ion-label>
+            <ion-input type="number" formControlName="precio"></ion-input>
+          </ion-item>
+        </ion-col>
+        <ion-col size="6">
+          <ion-item class="custom-input">
+            <ion-label position="stacked">Stock Inicial</ion-label>
+            <ion-input type="number" formControlName="stock"></ion-input>
+          </ion-item>
+        </ion-col>
+      </ion-row>
+
+      <ion-item class="custom-input">
+        <ion-label position="stacked">URL de Imagen</ion-label>
+        <ion-input formControlName="imagen" placeholder="https://..."></ion-input>
+      </ion-item>
+      
+      <div class="img-preview" *ngIf="form.get('imagen')?.value">
+        <img [src]="form.get('imagen')?.value" alt="Preview">
+      </div>
+    </div>
+
+    <div class="action-area">
+      <ion-button expand="block" type="submit" [disabled]="form.invalid" class="save-btn">
+        {{ isEditMode ? 'Guardar Cambios' : 'Crear Producto' }}
+      </ion-button>
+    </div>
+
+  </form>
+</ion-content>

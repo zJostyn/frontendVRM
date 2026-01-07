@@ -1,0 +1,101 @@
+$bg-color: #f8fafc;
+$text-dark: #0f172a;
+$primary: #2563eb;
+
+ion-header ion-toolbar {
+  --background: #fff;
+  border-bottom: 1px solid #e2e8f0;
+  ion-title { font-weight: 700; color: $text-dark; }
+}
+
+ion-content { --background: #{$bg-color}; }
+
+.receipt-header {
+  text-align: center;
+  background: #fff;
+  padding: 20px;
+  border-radius: 16px;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+
+  h2 { margin: 10px 0 5px; font-weight: 800; color: $text-dark; }
+  .date { color: #64748b; font-size: 0.9rem; margin: 0; }
+
+  .status-badge {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 800;
+    
+    &.pendiente { background: #fef3c7; color: #d97706; }
+    &.pagado, &.entregado { background: #d1fae5; color: #059669; }
+  }
+
+  .client-info {
+    margin-top: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    color: $primary;
+    font-weight: 600;
+  }
+}
+
+.divider {
+  border-bottom: 2px dashed #cbd5e1;
+  margin: 15px 0;
+}
+
+.items-list {
+  background: #fff;
+  border-radius: 16px;
+  padding: 15px;
+  box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+
+  .item-row {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 10px 0;
+    border-bottom: 1px solid #f1f5f9;
+
+    &:last-child { border-bottom: none; }
+
+    .qty-box {
+      background: #f1f5f9;
+      color: $text-dark;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 8px;
+    }
+
+    .item-info {
+      flex-grow: 1;
+      h4 { margin: 0; font-size: 0.95rem; color: $text-dark; font-weight: 600; }
+      p { margin: 2px 0 0; font-size: 0.8rem; color: #64748b; }
+    }
+
+    .item-total {
+      font-weight: 700;
+      color: $text-dark;
+    }
+  }
+}
+
+.receipt-footer {
+  margin-top: 20px;
+  background: #fff;
+  padding: 20px;
+  border-radius: 16px;
+  
+  .total-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    
+    span { font-size: 1.1rem; color: #64748b; }
+    .total-amount { font-size: 1.5rem; font-weight: 900; color: $primary; }
+  }
+}

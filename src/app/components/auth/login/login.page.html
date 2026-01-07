@@ -1,0 +1,51 @@
+<ion-content class="ion-padding">
+  <div class="auth-wrapper">
+    
+    <div class="auth-card">
+      <div class="auth-header">
+        <div class="icon-bg">
+          <ion-icon name="car-sport"></ion-icon>
+        </div>
+        <h1>Bienvenido</h1>
+        <p>Taller Automotriz <span class="dot">VRM</span></p>
+      </div>
+
+      <form [formGroup]="loginForm" (ngSubmit)="onLogin()">
+        
+        <div class="input-group">
+          <ion-input
+            label="Correo Electrónico"
+            label-placement="floating"
+            fill="outline"
+            placeholder="ejemplo@vrm.com"
+            type="email"
+            formControlName="email"
+            errorText="Email inválido">
+          </ion-input>
+        </div>
+
+        <div class="input-group">
+          <ion-input
+            label="Contraseña"
+            label-placement="floating"
+            fill="outline"
+            type="password"
+            formControlName="password"
+            errorText="Mínimo 6 caracteres">
+          </ion-input>
+        </div>
+
+        <ion-button expand="block" type="submit" [disabled]="!loginForm.valid" class="submit-btn">
+          Ingresar
+          <ion-icon slot="end" name="arrow-forward-outline"></ion-icon>
+        </ion-button>
+
+      </form>
+
+      <div class="auth-footer">
+        <p>¿No tienes cuenta? <a routerLink="/register">Regístrate aquí</a></p>
+      </div>
+    </div>
+
+  </div>
+</ion-content>

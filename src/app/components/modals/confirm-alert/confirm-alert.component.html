@@ -1,0 +1,19 @@
+<div class="modal-wrapper">
+  
+  <div class="icon-wrapper">
+    <ion-icon name="checkmark-done-circle-outline" color="success"></ion-icon>
+  </div>
+
+  <h2 class="modal-title">{{ titulo || 'Confirmar Acción' }}</h2>
+  <p class="modal-message" [innerHTML]="mensaje"></p>
+
+  <div class="modal-actions">
+    <ion-button (click)="cancelar()" fill="outline" color="medium" expand="block" class="action-btn">
+      Cancelar
+    </ion-button>
+    <ion-button (click)="confirmar()" color="success" expand="block" class="action-btn">
+      {{ textoConfirmar || 'Sí, Confirmar' }}
+    </ion-button>
+  </div>
+
+</div>

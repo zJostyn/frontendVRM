@@ -1,0 +1,99 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar class="main-toolbar">
+    <div class="header-content">
+      <div class="brand">
+        <ion-title>Taller Automotriz <span class="dot">VRM</span></ion-title>
+      </div>
+
+      <div class="actions">
+
+        <ion-button routerLink="/dashboard/cliente/perfil" class="action-btn">
+          <ion-icon name="person-circle-outline" slot="icon-only"></ion-icon>
+        </ion-button>
+
+        <ion-button (click)="agendarCita()" class="action-btn">
+          <ion-icon name="calendar-outline" slot="icon-only"></ion-icon>
+        </ion-button>
+
+        <ion-button class="action-btn cart-btn" (click)="abrirCarrito()">
+          <ion-icon name="bag-handle-outline" slot="icon-only"></ion-icon>
+          <span class="badge" *ngIf="cartCount > 0">{{ cartCount }}</span>
+        </ion-button>
+
+        <ion-button class="action-btn" (click)="logout()">
+          <ion-icon name="log-out-outline" slot="icon-only"></ion-icon>
+        </ion-button>
+
+      </div>
+    </div>
+  </ion-toolbar>
+
+  <div class="search-section">
+    <div class="search-bar">
+      <ion-icon name="search-outline"></ion-icon>
+      <input type="text" placeholder="¿Qué repuesto buscas hoy?" [(ngModel)]="textoBuscar"
+        (input)="buscarRepuesto($event)" />
+    </div>
+  </div>
+</ion-header>
+
+<ion-content>
+  <div class="main-container">
+
+    <div class="section-header">
+      <h2>Catálogo Destacado</h2>
+      <p>Repuestos originales al mejor precio</p>
+    </div>
+
+    <div class="product-grid" *ngIf="loading">
+      <div class="product-card" *ngFor="let i of [1,2,3,4]">
+        <div class="image-container" style="background: #e2e8f0;">
+          <ion-skeleton-text animated style="width: 100%; height: 100%;"></ion-skeleton-text>
+        </div>
+        <div class="card-body">
+          <ion-skeleton-text animated style="width: 30%; height: 10px; margin-bottom: 10px;"></ion-skeleton-text>
+          <ion-skeleton-text animated style="width: 80%; height: 20px; margin-bottom: 10px;"></ion-skeleton-text>
+          <ion-skeleton-text animated style="width: 100%; height: 40px;"></ion-skeleton-text>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-grid" *ngIf="!loading">
+      <div class="product-card" *ngFor="let p of repuestosFiltrados">
+
+        <div class="image-container">
+          <img [src]="p.imagen || 'https://ionicframework.com/docs/img/demos/card-media.png'"
+            (error)="p.imagen = 'https://ionicframework.com/docs/img/demos/card-media.png'" alt="{{ p.nombre }}">
+
+          <span class="stock-badge" [class.out-of-stock]="p.stock === 0">
+            {{ p.stock > 0 ? 'Disponible' : 'Agotado' }}
+          </span>
+        </div>
+
+        <div class="card-body">
+          <span class="category-tag">{{ p.categoria }}</span>
+
+          <h3>{{ p.nombre }}</h3>
+          <p class="description">{{ p.descripcion }}</p>
+
+          <div class="card-footer">
+            <div class="price">
+              <span class="symbol">$</span>{{ p.precio }}
+            </div>
+
+            <button class="add-btn" (click)="agregarAlCarrito(p)" [disabled]="p.stock === 0">
+              <ion-icon name="add"></ion-icon>
+              Agregar
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+      <div *ngIf="repuestosFiltrados.length === 0 && textoBuscar !== ''" class="ion-text-center ion-padding">
+        <h3>No encontramos resultados para "{{ textoBuscar }}"</h3>
+        <p>Intenta con otra palabra clave.</p>
+      </div>
+    </div>
+  </div>
+</ion-content>

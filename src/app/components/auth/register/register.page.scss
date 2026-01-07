@@ -1,0 +1,110 @@
+ion-content {
+  // Fondo degradado profesional y suave
+  --background: linear-gradient(135deg, #f0f4f8 0%, #d9e2ec 100%);
+}
+
+$primary-color: #2563eb; // Azul Royal
+
+
+.auth-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100%; /* Centrado vertical absoluto */
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 420px;
+  background: #ffffff;
+  border-radius: 24px;
+  padding: 40px 30px;
+  // Sombra suave y difuminada (efecto flotante)
+  box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.1);
+}
+
+.auth-header {
+  text-align: center;
+  margin-bottom: 30px;
+
+  .icon-bg {
+    width: 70px;
+    height: 70px;
+    background: var(--ion-color-primary);
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    transform: rotate(-10deg); // Un toque de diseño
+    box-shadow: 0 10px 20px rgba(37, 99, 235, 0.3);
+
+    ion-icon {
+      font-size: 35px;
+      color: #fff;
+      transform: rotate(10deg); // Corregir rotación del icono
+    }
+  }
+
+  h1 {
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: #1e293b;
+    margin: 0;
+  }
+
+  p {
+    color: #64748b;
+    margin-top: 8px;
+    font-size: 0.95rem;
+  }
+}
+
+.input-group {
+  margin-bottom: 20px;
+
+  ion-input {
+    --background: #fff;
+    --border-color: #cbd5e1;
+    --border-radius: 12px;
+    --padding-start: 10px;
+    font-weight: 500;
+    
+    // Personalizar el color del borde cuando está activo
+    &.ion-focused {
+      --border-color: var(--ion-color-primary);
+    }
+  }
+}
+
+.submit-btn {
+  margin-top: 30px;
+  --border-radius: 14px;
+  height: 52px;
+  font-weight: 700;
+  font-size: 1rem;
+  --box-shadow: 0 10px 20px -5px rgba(37, 99, 235, 0.4);
+  text-transform: none;
+}
+
+.auth-footer {
+  text-align: center;
+  margin-top: 25px;
+  
+  p {
+    font-size: 0.9rem;
+    color: #64748b;
+  }
+
+  a {
+    color: var(--ion-color-primary);
+    font-weight: 700;
+    text-decoration: none;
+    
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
+.dot { color: $primary-color; }

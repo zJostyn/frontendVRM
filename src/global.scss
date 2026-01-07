@@ -1,0 +1,84 @@
+/*
+ * App Global CSS
+ * ----------------------------------------------------------------------------
+ * Put style rules here that you want to apply globally. These styles are for
+ * the entire app and not just one component. Additionally, this file can be
+ * used as an entry point to import other CSS/Sass files to be included in the
+ * output CSS.
+ * For more information on global stylesheets, visit the documentation:
+ * https://ionicframework.com/docs/layout/global-stylesheets
+ */
+
+/* Core CSS required for Ionic components to work properly */
+@import "@ionic/angular/css/core.css";
+
+/* Basic CSS for apps built with Ionic */
+@import "@ionic/angular/css/normalize.css";
+@import "@ionic/angular/css/structure.css";
+@import "@ionic/angular/css/typography.css";
+@import "@ionic/angular/css/display.css";
+
+/* Optional CSS utils that can be commented out */
+@import "@ionic/angular/css/padding.css";
+@import "@ionic/angular/css/float-elements.css";
+@import "@ionic/angular/css/text-alignment.css";
+@import "@ionic/angular/css/text-transformation.css";
+@import "@ionic/angular/css/flex-utils.css";
+
+/**
+ * Ionic Dark Mode
+ * -----------------------------------------------------
+ * For more info, please see:
+ * https://ionicframework.com/docs/theming/dark-mode
+ */
+
+/* @import "@ionic/angular/css/palettes/dark.always.css"; */
+/* @import "@ionic/angular/css/palettes/dark.class.css"; */
+/* @import "@ionic/angular/css/palettes/dark.system.css"; */
+
+
+:root {
+  /* Azul Corporativo Intenso */
+  --ion-color-primary: #2563eb; /* Azul Royal moderno */
+  --ion-color-primary-rgb: 37, 99, 235;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-shade: #2055cb;
+  --ion-color-primary-tint: #3b73ed;
+
+  /* Fondo General (Gris Azulado muy suave) */
+  --ion-background-color: #f4f6f9;
+  --ion-text-color: #1e293b; /* Gris oscuro, no negro puro (más elegante) */
+
+  /* Colores de Estado */
+  --ion-color-success: #10b981; /* Verde esmeralda */
+  --ion-color-danger: #ef4444; /* Rojo moderno */
+  --ion-color-warning: #f59e0b; /* Ambar */
+
+  /* Variables Custom */
+  --card-radius: 16px;
+  --shadow-soft: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  --shadow-hover: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+
+.my-custom-modal-css {
+  // Configuración directa del modal
+  --background: transparent; // Fondo del modal transparente
+  --box-shadow: none; // Sin sombras por defecto
+  
+  // Dimensiones y centrado
+  --height: auto;
+  --width: 90%;
+  --max-width: 400px;
+  --border-radius: 24px;
+
+  // Importante para centrarlo verticalmente
+  align-items: center;
+  justify-content: center;
+
+  // Aseguramos que el contenido interno no tenga fondo ni sombra extra
+  &::part(content) {
+    background: transparent;
+    box-shadow: none;
+    border: none;
+  }
+}

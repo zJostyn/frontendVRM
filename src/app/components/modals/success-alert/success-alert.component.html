@@ -1,0 +1,16 @@
+<div class="modal-wrapper">
+  
+  <div class="icon-wrapper">
+    <ion-icon name="bag-check" color="primary"></ion-icon>
+  </div>
+
+  <h2 class="modal-title">{{ titulo || '¡Éxito!' }}</h2>
+  <p class="modal-message">{{ mensaje }}</p>
+
+  <div class="modal-actions">
+    <ion-button (click)="cerrar()" color="primary" expand="block" class="action-btn">
+      {{ textoBoton || 'Entendido' }}
+    </ion-button>
+  </div>
+
+</div>

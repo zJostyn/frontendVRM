@@ -1,0 +1,109 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-title>Nueva Cita</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="close()" color="medium">
+        <ion-icon name="close-circle-outline" slot="icon-only"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <form [formGroup]="form" (ngSubmit)="guardar()">
+
+    <div class="form-section">
+      <div class="section-title">
+        <ion-icon name="car-sport-outline"></ion-icon>
+        <h3>Vehículo</h3>
+      </div>
+
+      <div class="card-inputs">
+        <ion-row>
+          <ion-col size="6">
+            <ion-item class="custom-input">
+              <ion-label position="stacked">Marca</ion-label>
+              <ion-input formControlName="marca" placeholder="Ej: Toyota"></ion-input>
+            </ion-item>
+          </ion-col>
+          <ion-col size="6">
+            <ion-item class="custom-input">
+              <ion-label position="stacked">Modelo</ion-label>
+              <ion-input formControlName="modelo" placeholder="Ej: Corolla"></ion-input>
+            </ion-item>
+          </ion-col>
+        </ion-row>
+
+        <ion-row>
+          <ion-col size="6">
+            <ion-item class="custom-input">
+              <ion-label position="stacked">Placa</ion-label>
+              <ion-input formControlName="placa" placeholder="ABC-123"></ion-input>
+            </ion-item>
+          </ion-col>
+          <ion-col size="6">
+            <ion-item class="custom-input">
+              <ion-label position="stacked">Año</ion-label>
+              <ion-input type="number" formControlName="anio" placeholder="2022"></ion-input>
+            </ion-item>
+          </ion-col>
+        </ion-row>
+      </div>
+    </div>
+
+    <div class="form-section">
+      <div class="section-title">
+        <ion-icon name="construct-outline"></ion-icon>
+        <h3>Servicio</h3>
+      </div>
+
+      <div class="card-inputs">
+        <ion-item class="custom-input">
+          <ion-label position="stacked">Tipo de Servicio</ion-label>
+          <ion-select formControlName="tipoServicio" placeholder="Selecciona uno" interface="popover">
+            <ion-select-option value="Mantenimiento General">Mantenimiento General</ion-select-option>
+            <ion-select-option value="Reparacion">Reparación Mecánica</ion-select-option>
+            <ion-select-option value="Cambio Aceite">Cambio de Aceite</ion-select-option>
+            <ion-select-option value="Revision Frenos">Revisión de Frenos</ion-select-option>
+          </ion-select>
+        </ion-item>
+
+        <div class="date-picker-wrapper">
+          <ion-label>Fecha y Hora de Cita</ion-label>
+
+          <ion-button id="open-date-modal" fill="outline" expand="block" class="date-btn">
+            <ion-icon name="calendar-outline" slot="start"></ion-icon>
+            {{ form.get('fechaCita')?.value ? (form.get('fechaCita')?.value | date:'EEEE, d MMMM - h:mm a':'':'es-ES') :
+            'Seleccionar Fecha y Hora' }}
+          </ion-button>
+
+          <ion-modal trigger="open-date-modal" class="datetime-modal">
+            <ng-template>
+              <div class="datetime-container">
+                <ion-datetime id="datetime" formControlName="fechaCita" presentation="date-time"
+                  [showDefaultButtons]="true" minuteValues="0,15,30,45" locale="es-ES" color="primary"
+                  doneText="Confirmar" cancelText="Cancelar">
+                  <span slot="title">Elige tu horario</span>
+                </ion-datetime>
+              </div>
+            </ng-template>
+          </ion-modal>
+        </div>
+
+        <ion-item class="custom-input area-input">
+          <ion-label position="stacked">Descripción del Problema</ion-label>
+          <ion-textarea formControlName="descripcion" rows="4"
+            placeholder="Describe brevemente qué le sucede al auto..."></ion-textarea>
+        </ion-item>
+      </div>
+    </div>
+
+    <div class="action-area">
+      <ion-button expand="block" type="submit" [disabled]="form.invalid" class="save-btn">
+        Confirmar Cita
+        <ion-icon slot="end" name="checkmark-circle-outline"></ion-icon>
+      </ion-button>
+    </div>
+
+  </form>
+</ion-content>

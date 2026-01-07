@@ -1,0 +1,320 @@
+// Variables
+$primary: #619ffc;
+$bg-app: #f1f5f9;
+$text-dark: #0f172a;
+$card-white: #ffffff;
+
+ion-content {
+  --background: #{$bg-app};
+}
+
+// Fondo Azul Curvo Superior
+.profile-header-bg {
+  background: linear-gradient(135deg, $primary 0%, #1760ce 100%);
+  padding-bottom: 80px; // Espacio para que la tarjeta flote
+  border-bottom-left-radius: 30px;
+  border-bottom-right-radius: 30px;
+  color: #fff;
+  
+  .header-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 15px;
+    
+    .page-title {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin: 0;
+    }
+  }
+
+  .user-intro {
+    text-align: center;
+    margin-top: 10px;
+
+    .avatar-circle {
+      width: 80px;
+      height: 80px;
+      background: rgba(255,255,255,0.2);
+      backdrop-filter: blur(10px);
+      border-radius: 50%;
+      margin: 0 auto 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid rgba(255,255,255,0.3);
+      
+      ion-icon { font-size: 40px; color: #fff; }
+    }
+
+    h3 { margin: 0; font-weight: 700; font-size: 1.3rem; }
+    p { margin: 5px 0 0; opacity: 0.8; font-size: 0.9rem; }
+  }
+}
+
+// Contenedor Central Limitado (Evita que se estire en PC)
+.main-container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 0 20px;
+  position: relative;
+  top: -50px; // Flotar sobre el fondo azul
+}
+
+// Tarjeta de Resumen (Stats)
+.stats-card {
+  background: $card-white;
+  border-radius: 16px;
+  padding: 20px;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  box-shadow: 0 10px 25px -5px rgba(0,0,0,0.1);
+  margin-bottom: 25px;
+
+  .stat-item {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    
+    .label { font-size: 0.75rem; color: #64748b; font-weight: 600; text-transform: uppercase; }
+    .value { font-size: 1.2rem; font-weight: 800; color: $text-dark; margin-top: 4px; }
+  }
+
+  .divider {
+    width: 1px;
+    height: 30px;
+    background: #e2e8f0;
+  }
+}
+
+// Segmento Personalizado
+.segment-wrapper {
+  background: #e2e8f0;
+  padding: 4px;
+  border-radius: 12px;
+  margin-bottom: 20px;
+
+  ion-segment {
+    --background: transparent;
+    
+    ion-segment-button {
+      --indicator-color: #fff;
+      --indicator-box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+      --border-radius: 8px;
+      --color: #64748b;
+      --color-checked: $primary;
+      font-weight: 600;
+      min-height: 40px;
+      
+      ion-icon { margin-bottom: 2px; }
+    }
+  }
+}
+
+.list-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  padding-bottom: 20px;
+}
+
+.item-card.order-card {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 15px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  border: 1px solid #f1f5f9;
+  transition: transform 0.2s ease;
+
+  &:active {
+    transform: scale(0.98);
+  }
+
+  // 1. Icono Izquierdo
+  .card-icon-box {
+    width: 45px;
+    height: 45px;
+    background: #f1f5f9;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #64748b;
+    font-size: 1.4rem;
+    flex-shrink: 0; // Evita que se aplaste
+  }
+
+  // 2. Información Central
+  .card-info {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+
+    .top-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+
+      h4 {
+        margin: 0;
+        font-size: 1rem;
+        font-weight: 700;
+        color: #1e293b;
+      }
+    }
+
+    // Estilos del Badge de Estado
+    .status-badge {
+      font-size: 0.65rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 20px;
+      letter-spacing: 0.5px;
+      
+      &.pending {
+        background: #fff7ed;
+        color: #ea580c; // Naranja
+        border: 1px solid #ffedd5;
+      }
+      
+      &.completed {
+        background: #f0fdf4;
+        color: #16a34a; // Verde
+        border: 1px solid #dcfce7;
+      }
+
+      &.cancelled {
+        background: #fef2f2;
+        color: #dc2626; // Rojo
+        border: 1px solid #fee2e2;
+      }
+    }
+
+    .items-count {
+      margin: 0;
+      font-size: 0.85rem;
+      color: #64748b;
+    }
+
+    .meta {
+      display: flex;
+      align-items: center;
+      
+      .date {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        font-size: 0.75rem;
+        color: #94a3b8;
+        
+        ion-icon { font-size: 0.9rem; }
+      }
+    }
+  }
+
+  // 3. Sección Derecha
+  .card-right-section {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 5px;
+
+    .card-price {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: #2563eb; // Azul primario
+    }
+  }
+}
+
+.item-card {
+  background: $card-white;
+  border-radius: 16px;
+  padding: 15px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.03);
+  border: 1px solid #f1f5f9;
+  transition: transform 0.2s;
+
+  &:hover { transform: translateY(-3px); box-shadow: 0 10px 15px -3px rgba(0,0,0,0.08); }
+
+  .card-icon-box {
+    width: 50px;
+    height: 50px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    
+    &.purple { background: #f3e8ff; color: #9333ea; }
+    &.blue { background: #eff6ff; color: $primary; }
+  }
+
+  .card-info {
+    flex-grow: 1;
+    h4 { margin: 0; font-size: 1rem; font-weight: 700; color: $text-dark; }
+    p { margin: 2px 0; color: #64748b; font-size: 0.9rem; }
+    
+    .meta {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      margin-top: 4px;
+      font-size: 0.8rem;
+      color: #94a3b8;
+      ion-icon { font-size: 0.9rem; }
+    }
+  }
+}
+
+// Específico para Citas
+.service-card {
+  .status-pill {
+    font-size: 0.7rem;
+    font-weight: 800;
+    padding: 6px 10px;
+    border-radius: 20px;
+    text-transform: uppercase;
+    
+    &.pendiente { background: #f1f5f9; color: #64748b; }
+    &.en_proceso { background: #fff7ed; color: #ea580c; border: 1px solid #fed7aa; }
+    &.terminada { background: #ecfdf5; color: #059669; border: 1px solid #a7f3d0; }
+  }
+}
+
+// Específico para Pedidos
+.order-card {
+  .card-price {
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: $text-dark;
+  }
+}
+
+// Animación de entrada
+.fade-in {
+  animation: fadeIn 0.4s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.empty-state {
+  text-align: center;
+  color: #94a3b8;
+  margin-top: 40px;
+  ion-icon { font-size: 4rem; margin-bottom: 10px; opacity: 0.5; }
+}
+
