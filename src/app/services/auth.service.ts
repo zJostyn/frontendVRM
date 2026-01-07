@@ -8,10 +8,8 @@ import { BehaviorSubject } from 'rxjs';
   providedIn: 'root'
 })
 export class AuthService {
-  // Cambia esto por tu IP local si pruebas en celular real, o localhost si es en navegador
-  private URL = 'http://localhost:3000/api/auth';
+  private URL = 'https://backendvrm.onrender.com/api/auth';
 
-  // Para saber en toda la app si estoy logueado y qué rol tengo
   private _usuario = new BehaviorSubject<any>(null);
   public usuario$ = this._usuario.asObservable();
 
@@ -21,7 +19,6 @@ export class AuthService {
     return this.http.post(`${this.URL}/login`, credentials).pipe(
       tap((res: any) => {
         if (res.success) {
-          // Guardamos el usuario en memoria (el token ya está en la cookie seguro)
           this._usuario.next(res.user);
         }
       })
@@ -56,7 +53,7 @@ export class AuthService {
   }
 
   getMechanics() {
-    return this.http.get('http://localhost:3000/api/users/mechanics');
+    return this.http.get('https://backendvrm.onrender.com/api/users/mechanics');
   }
 
 }

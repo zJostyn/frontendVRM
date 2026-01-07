@@ -5,7 +5,7 @@ import { HttpClient } from '@angular/common/http';
   providedIn: 'root'
 })
 export class RepuestosService {
-  private URL = 'http://localhost:3000/api/repuestos';
+  private URL = 'https://backendvrm.onrender.com/api/repuestos';
 
   constructor(private http: HttpClient) { }
 
